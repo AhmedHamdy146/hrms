@@ -120,7 +120,7 @@
 					v-if="selectedItem"
 					:title="selectedItem.title"
 					:data="
-						selectedItem.fields.map((field) => {
+						selectedItem.fields.filter(hasField).map((field) => {
 							const [label, fieldtype] = getFieldInfo(field)
 							return {
 								fieldname: field,
@@ -262,6 +262,10 @@ const employeeDocType = createResource({
 	params: { doctype: DOCTYPE },
 	auto: true,
 })
+
+// skip fields this site's Employee doesn't have, e.g. India-only fields elsewhere
+const hasField = (fieldname) =>
+	employeeDocType.data?.some((field) => field.fieldname === fieldname)
 
 const getFieldInfo = (fieldname) => {
 	const field = employeeDocType.data.find(
